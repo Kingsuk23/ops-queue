@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    inlineCss: true,
+    agentFeedback: false,
+  },
 };
 
 export default nextConfig;
