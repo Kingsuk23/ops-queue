@@ -13,6 +13,7 @@ import TaskCard from "./task-card";
 import { useEffect, useState } from "react";
 import { PRIORITY, SKILLS } from "@/constant/form-field-value";
 import toast from "react-hot-toast";
+import { Loader } from "lucide-react";
 
 const AssigmentList = () => {
   const [filter, setFilter] = useState<{
@@ -23,16 +24,22 @@ const AssigmentList = () => {
     assignment: null,
   });
 
-  const { data, error, isError } = useGetAssignments(filter);
+  const { data, error, isError, isPending } = useGetAssignments(filter);
 
   useEffect(() => {
     if (isError) {
       toast.error(error.message);
     }
-    if (!data?.success) toast.error(data?.error?.message as string);
+    if (data && !data?.success) toast.error(data?.error?.message as string);
   }, [data, data?.success, isError, error]);
 
-  if (!data?.success) return null;
+  if (!data?.success)
+    return (
+      <h1 className="text-3xl font-semibold">
+        There is no data please add one
+      </h1>
+    );
+
   return (
     <>
       <div className=" flex items-center gap-2 flex-wrap">
@@ -92,7 +99,7 @@ const AssigmentList = () => {
           </SelectContent>
         </Select>
       </div>
-      <div className="flex flex-col space-y-2 max-h-100 overflow-y-auto">
+      <div className="flex flex-col space-y-2 max-h-75 overflow-y-auto">
         {data.data.assignment.map((item, idx) => (
           <TaskCard
             title={item.title ?? ""}

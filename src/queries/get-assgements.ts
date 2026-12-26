@@ -12,5 +12,5 @@ export const useGetAssignments = ({
     queryKey: ["assignments", assignment, priority],
     queryFn: () => getAssignments({ assignment, priority }),
 
-    refetchInterval: 3000,
+    refetchInterval: 1000,
   });

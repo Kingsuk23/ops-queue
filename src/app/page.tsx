@@ -1,4 +1,5 @@
 import AssigmentList from "@/components/assigment-list";
+import DeleteAssignment from "@/components/delete-assignment";
 import FormModal from "@/components/form-modal";
 
 const Home = () => {
@@ -8,6 +9,7 @@ const Home = () => {
         <div className=" bg-neutral-100 rounded-lg p-4 flex flex-col space-y-4">
           <AssigmentList />
           <FormModal />
+          <DeleteAssignment />
         </div>
       </div>
     </main>

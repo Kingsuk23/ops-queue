@@ -59,7 +59,9 @@ const AssignmentForm = ({
       reset();
       setKey(crypto.randomUUID());
       onOpenChange(false);
-      queryClient.invalidateQueries({ queryKey: ["assignments"] });
+      queryClient.invalidateQueries({
+        queryKey: ["assignments"],
+      });
     },
     [key, reset, onOpenChange, queryClient],
   );
