@@ -20,3 +20,5 @@ I also sort agents in descending order, so that an agent is selected efficiently
 I wanted to use BullMQ, but setting it up was complicated with nextjs, so I chose NextMQ, which lets me use BullMQ features in a serverless environment. I also set the job order so that high-priority tasks are processed first.
 
 I used React Hot Toast to show error and success notifications.
+
+I didn't write tests because I don't know how to write tests, so I left it here.
