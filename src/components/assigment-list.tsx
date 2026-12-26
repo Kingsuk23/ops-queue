@@ -33,13 +33,20 @@ const AssigmentList = () => {
     if (data && !data?.success) toast.error(data?.error?.message as string);
   }, [data, data?.success, isError, error]);
 
+  if (isPending) {
+    return (
+      <div className="flex items-center justify-center h-75 w-full">
+        <Loader className="animate-spin" />
+      </div>
+    );
+  }
+
   if (!data?.success)
     return (
       <h1 className="text-3xl font-semibold">
         There is no data please add one
       </h1>
     );
-
   return (
     <>
       <div className=" flex items-center gap-2 flex-wrap">
