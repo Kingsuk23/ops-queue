@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../styles/globals.css";
+import ReactQueryProvider from "@/provider/react-query-provider";
+import { Toaster } from "react-hot-toast";
 
 const Inter = localFont({
   src: [
@@ -37,8 +39,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${Inter.variable}  antialiased`}>
-      <body className="min-h-screen flex flex-col max-w-7xl mx-auto overflow-x-hidden bg-white text-sm text-neutral-900 md:px-9 px-4">
-        {children}
+      <body className="relative min-h-screen flex flex-col max-w-7xl mx-auto overflow-x-hidden bg-white text-sm text-neutral-900 md:px-9 px-4">
+        <ReactQueryProvider>{children}</ReactQueryProvider>
+        <Toaster />
       </body>
     </html>
   );

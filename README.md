@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Decisions
 
-## Getting Started
+At the beginning of the assignment, I read the requirements and tried to find the best way to achieve them.
 
-First, run the development server:
+I chose Zod and React Hook Form. I used Zod to validate user input on both the frontend and the backend. I used React Hook Form with Zod to catch input errors in real time.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I used React Query to fetch assignments at 3-second intervals.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+I used `crypto` to generate an idempotency key to prevent duplicate requests.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On the backend, I used Drizzle ORM and PostgreSQL to store data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To prevent concurrent tasks from over-assigning the same agent, I used row locking. While an agent is being assigned a task, the lock blocks other transactions from assigning that agent until the first one finishes.
 
-## Learn More
+Agents are sorted by capacity (highest first). If two agents have the same
+capacity, the tie is broken by the lowest ID, so the choice is predictable.
 
-To learn more about Next.js, take a look at the following resources:
+I also sort agents in descending order, so that an agent is selected efficiently rather than at random.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I wanted to use BullMQ, but setting it up was complicated with nextjs, so I chose NextMQ, which lets me use BullMQ features in a serverless environment. I also set the job order so that high-priority tasks are processed first.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+I used React Hot Toast to show error and success notifications.

@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     inlineCss: true,
     agentFeedback: false,
   },
+  serverExternalPackages: ["drizzle-orm", "@drizzle-team/postgres"],
 };
 
 export default nextConfig;
